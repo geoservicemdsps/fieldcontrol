@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://server.arcgisonline.com; media-src 'none'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Demostración de integración · Control Aéreo</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="src/demo-incrustado.css">
+<script src="config.js" defer></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="src/demo-incrustado.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM5 6h6v2H6v10h10v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-expandir" viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 0h2v5h-5v-2h3z"/></symbol>
+  <symbol id="i-contraer" viewBox="0 0 24 24"><path d="M9 4v5H4V7h3V4zm6 0h2v3h3v2h-5zM4 15h5v5H7v-3H4zm11 0h5v2h-3v3h-2z"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></symbol>
+</svg>
+<header class="cab">
+  <h1>Sitio anfitrión de ejemplo</h1>
+  <p>Demostración: clic en un polígono de cobertura para abrir el recorrido en una ventana flotante.</p>
+</header>
+<main class="contenido">
+  <div id="mapa" class="mapa" aria-label="Mapa de coberturas de ejemplo"></div>
+  <p id="ayuda" class="ayuda" role="status">Haga clic en el área sombreada para ver el recorrido.</p>
+</main>
+
+<section id="ventana" class="ventana mini" role="dialog" aria-modal="false" aria-labelledby="ventanaTitulo" tabindex="-1" hidden>
+  <div id="ventanaCab" class="ventana-cab">
+    <h2 id="ventanaTitulo" class="ventana-titulo">Recorrido</h2>
+    <a id="ventanaAbrir" class="vbtn" target="_blank" rel="noopener noreferrer" aria-label="Abrir en una pestaña nueva" title="Abrir en una pestaña nueva"><svg aria-hidden="true"><use href="#i-abrir"/></svg></a>
+    <button id="ventanaFull" class="vbtn" type="button" aria-label="Pantalla completa" title="Pantalla completa"><svg class="ico-expandir" aria-hidden="true"><use href="#i-expandir"/></svg><svg class="ico-contraer" aria-hidden="true"><use href="#i-contraer"/></svg></button>
+    <button id="ventanaCerrar" class="vbtn" type="button" aria-label="Cerrar (Esc)" title="Cerrar (Esc)"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  </div>
+  <div class="ventana-cuerpo">
+    <iframe id="ventanaMarco" title="Visor del recorrido" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="fullscreen" referrerpolicy="strict-origin" loading="eager"></iframe>
+  </div>
+  <div id="ventanaAsa" class="ventana-asa" aria-hidden="true"></div>
+</section>
+</body>
+</html>

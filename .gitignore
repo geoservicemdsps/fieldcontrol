@@ -1,0 +1,8 @@
+# Medios generados localmente (sintéticos) y salidas de pruebas
+muestras/videos/*/video.mp4
+muestras/videos/*/poster.jpg
+capturas/
+pruebas/e2e/salida/
+node_modules/
+*.log
+Control-Aereo-1.1.zip

@@ -1,0 +1,14 @@
+{
+  "name": "visor-recorridos",
+  "private": true,
+  "description": "Visor de recorridos de dron (solo consulta). Sitio estático sin dependencias de ejecución.",
+  "license": "SEE LICENSE IN LICENCIA.md",
+  "scripts": {
+    "config": "node herramientas/aplicar-config.mjs",
+    "verificar": "node herramientas/verificar-vendor.mjs && node herramientas/aplicar-config.mjs --comprobar",
+    "test": "node --test pruebas/unitarias/*.test.mjs",
+    "test:e2e": "node --test pruebas/e2e/visor.e2e.mjs",
+    "muestra": "bash herramientas/generar-video.sh && node herramientas/generar-muestra.mjs",
+    "servidor": "python3 herramientas/servidor.py --sitio . --medios muestras"
+  }
+}

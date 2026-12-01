@@ -1,0 +1,10 @@
+# Generado por herramientas/aplicar-config.mjs a partir de config.js. No editar a mano.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://server.arcgisonline.com https://fotos360.mdmsps.com; media-src https://fotos360.mdmsps.com; connect-src 'self' https://fotos360.mdmsps.com; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), fullscreen=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable

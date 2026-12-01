@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://server.arcgisonline.com https://fotos360.mdmsps.com; media-src https://fotos360.mdmsps.com; connect-src https://fotos360.mdmsps.com; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Control Aéreo</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="src/estilos.css">
+<script src="config.js" defer></script>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script src="src/nucleo.js" defer></script>
+<script src="src/grafico.js" defer></script>
+<script src="src/visor.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M12 6V3L7 7l5 4V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/><path d="M10.2 15.6h-.9v-3l-.9.3v-.7l1.7-.6h.1zm3.5-1.3q0 .8-.4 1.2-.3.4-.9.4t-.9-.4q-.4-.4-.4-1.2v-.7q0-.8.4-1.2.3-.4.9-.4t.9.4q.4.4.4 1.2zm-.9-.8q0-.5-.1-.7t-.4-.3q-.3 0-.4.2t-.1.7v.9q0 .5.1.7t.4.3q.3 0 .4-.2t.1-.7z"/></symbol>
+  <symbol id="i-adelante" viewBox="0 0 24 24"><path d="M12 6V3l5 4-5 4V8a5 5 0 1 0 5 5h2a7 7 0 1 1-7-7z"/><path d="M10.2 15.6h-.9v-3l-.9.3v-.7l1.7-.6h.1zm3.5-1.3q0 .8-.4 1.2-.3.4-.9.4t-.9-.4q-.4-.4-.4-1.2v-.7q0-.8.4-1.2.3-.4.9-.4t.9.4q.4.4.4 1.2zm-.9-.8q0-.5-.1-.7t-.4-.3q-.3 0-.4.2t-.1.7v.9q0 .5.1.7t.4.3q.3 0 .4-.2t.1-.7z"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 0h2v5h-5v-2h3z"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18zm0 2v14a7 7 0 0 1 0-14z"/></symbol>
+  <symbol id="i-abrir" viewBox="0 0 24 24"><path d="M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM5 6h6v2H6v10h10v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-capas" viewBox="0 0 24 24"><path d="M12 3 2 8.5 12 14l10-5.5zm-7.6 9.3L2 13.6 12 19l10-5.4-2.4-1.3L12 16.4z"/></symbol>
+  <symbol id="i-seguir" viewBox="0 0 24 24"><path d="M12 2 4.5 20.5 12 17l7.5 3.5z"/></symbol>
+  <symbol id="i-dron" viewBox="0 0 32 32"><path d="M16 3 26 27l-10-5-10 5z"/></symbol>
+</svg>
+<div id="app" class="app">
+  <header class="cabecera">
+    <div class="cab-texto">
+      <h1 id="titulo">Cargando recorrido…</h1>
+      <p id="fecha" class="fecha"></p>
+    </div>
+    <div class="cab-acciones">
+      <span id="marca" class="marca">Control Aéreo</span>
+      <a id="btnAbrir" class="btn icono solo-embed" target="_blank" rel="noopener noreferrer" aria-label="Abrir en una pestaña nueva" title="Abrir en una pestaña nueva"><svg aria-hidden="true"><use href="#i-abrir"/></svg></a>
+      <button id="btnTema" class="btn icono" type="button" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro"><svg aria-hidden="true"><use href="#i-tema"/></svg></button>
+    </div>
+  </header>
+
+  <main class="cuerpo">
+    <section class="col-video" aria-label="Video del recorrido">
+      <div class="video-caja" id="videoCaja">
+        <video id="video" preload="metadata" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback noplaybackrate" tabindex="-1"></video>
+        <button id="btnPlayGrande" class="play-grande" type="button" aria-label="Reproducir" hidden><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        <div id="cargando" class="cargando" role="status"><span class="giro" aria-hidden="true"></span><span>Cargando recorrido…</span></div>
+        <div id="avisoVideo" class="aviso" role="alert" hidden>
+          <p>No se pudo cargar el video. La traza sigue disponible.</p>
+          <button id="btnReintentar" class="btn" type="button">Reintentar</button>
+        </div>
+        <div id="avisoFin" class="aviso fin" hidden>
+          <p>Recorrido finalizado</p>
+          <button id="btnRepetir" class="btn primario" type="button">Repetir</button>
+        </div>
+      </div>
+      <div class="controles" role="group" aria-label="Controles de reproducción">
+        <button id="btnPlay" class="btn icono primario" type="button" aria-label="Reproducir (Espacio)" title="Reproducir / pausar (Espacio)"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button id="btnAtras" class="btn icono" type="button" aria-label="Retroceder 5 segundos (flecha izquierda)" title="−5 s (←) · −1 s (Mayús+←)"><svg aria-hidden="true"><use href="#i-atras"/></svg></button>
+        <button id="btnAdelante" class="btn icono" type="button" aria-label="Avanzar 5 segundos (flecha derecha)" title="+5 s (→) · +1 s (Mayús+→)"><svg aria-hidden="true"><use href="#i-adelante"/></svg></button>
+        <span id="tiempo" class="tiempo mono" aria-hidden="true">0:00 / 0:00</span>
+        <input id="barra" class="barra" type="range" min="0" max="1000" step="1" value="0" aria-label="Posición del video">
+        <button id="btnPantalla" class="btn icono" type="button" aria-label="Pantalla completa (F)" title="Pantalla completa (F)"><svg aria-hidden="true"><use href="#i-pantalla"/></svg></button>
+      </div>
+    </section>
+
+    <section class="col-mapa" aria-label="Mapa y perfil del recorrido">
+      <div class="mapa-caja">
+        <div id="mapa" class="mapa" aria-label="Mapa del recorrido"></div>
+        <div id="avisoTraza" class="aviso traza" role="status" hidden><p>Este recorrido no tiene ubicación disponible.</p></div>
+      </div>
+      <div id="grafico" class="grafico" role="slider" tabindex="0" aria-label="Perfil de velocidad y altura; flechas para mover el video" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00">
+        <div class="graf-leyenda" aria-hidden="true">
+          <span class="ley vel">Velocidad (km/h)</span>
+          <span class="ley alt">Altura relativa (m)</span>
+          <span class="ley hueco" id="leyHueco" hidden>Sin GPS</span>
+          <span id="grafValor" class="graf-valor mono"></span>
+        </div>
+        <div class="graf-lienzo" id="grafLienzo">
+          <canvas id="grafBase" aria-hidden="true"></canvas>
+          <div id="grafHover" class="graf-hover" hidden></div>
+          <div id="grafCursor" class="graf-cursor" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" id="pie">
+    <span id="pieUnidad"></span>
+    <span id="pieLicencia"></span>
+    <span id="pieAprobado"></span>
+    <span id="pieIntegridad" class="integridad"></span>
+    <span id="pieTitular" class="pie-titular"></span>
+  </footer>
+</div>
+<div id="vivo" class="sr" aria-live="polite"></div>
+</body>
+</html>

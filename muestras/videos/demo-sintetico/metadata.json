@@ -1,0 +1,50 @@
+{
+  "schema": "vg-dronevideo-meta/1.0",
+  "id": "demo-sintetico",
+  "titulo": "Recorrido sintético de demostración",
+  "descripcion": "Datos sintéticos generados para pruebas. No corresponde a un vuelo real.",
+  "fecha_utc": "2026-01-15T15:00:00.000Z",
+  "zona_horaria": "America/Guatemala",
+  "unidad_responsable": "Unidad de ejemplo",
+  "dron": {
+    "modelo": "Sintético"
+  },
+  "video": {
+    "archivo": "video.mp4",
+    "duracion_s": 60,
+    "fps": 30,
+    "ancho": 640,
+    "alto": 360,
+    "bytes": 1536750,
+    "sha256": "7758594168e2175bb3038c9769e96941399d9e2ed6c4bbacd927530c184c5e42",
+    "inicio_s": 0.5,
+    "fin_s": 59.5
+  },
+  "traza": {
+    "archivo": "traza.geojson",
+    "sha256": "948410f2aca43a46d26eb73f10ee130c7b543c9935e239fd6b30b2a40ba36843",
+    "puntos": 56,
+    "hz_origen": 30,
+    "hz_publicado": 1,
+    "t_offset_s": 0
+  },
+  "crs": "OGC:CRS84",
+  "bbox": [
+    -87.202197,
+    14.45,
+    -87.197803,
+    14.4528
+  ],
+  "distancia_m": 1500,
+  "alt_rel_media_m": 55,
+  "generador": {
+    "herramienta": "generar-muestra.mjs",
+    "version": "1.0.0",
+    "fecha": "2026-01-15T16:00:00.000Z"
+  },
+  "revision": {
+    "estado": "aprobado",
+    "fecha": "2026-01-16"
+  },
+  "licencia": "Todos los derechos reservados"
+}
