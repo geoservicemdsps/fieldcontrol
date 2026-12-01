@@ -19,7 +19,7 @@ https://fotos360.mdmsps.com/fotos360/videos/<ID>/
     poster.jpg      (opcional)
 ```
 
-El `<ID>` debe ser exactamente el nombre de la carpeta, por ejemplo `jardines-del-valle-20261113-0954`: letras, números, guion y guion bajo, hasta 64 caracteres.
+El `<ID>` debe ser exactamente el nombre de la carpeta, por ejemplo `recorrido-ejemplo-20260101-0900`: letras, números, guion y guion bajo, hasta 64 caracteres.
 
 ## 3. Link de cada recorrido
 - Consulta directa: `https://<dirección-del-visor>/?id=<ID>`
